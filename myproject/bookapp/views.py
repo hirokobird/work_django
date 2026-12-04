@@ -117,7 +117,7 @@ def cover_image_delete(target):
     # 削除する前に画像ファイルのパスを取得
     if target.cover_image:
         # 画像ファイルのパスを取得
-        image_path = os.path.join(settings.MEDIA_ROOT, target.cover_image.path)
+        image_path = os.path.join(settings.MEDIA_ROOT, target.cover_image.name)
 
         # 画像ファイルが存在する場合は、画像データを削除
         if os.path.exists(image_path):

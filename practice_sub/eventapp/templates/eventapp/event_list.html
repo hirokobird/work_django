@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>イベント一覧</title>
+</head>
+<body>
+    <h1>イベント一覧</h1>
+    <p><a href="{% url 'event_create' %}">新規登録</a></p>
+
+    {% if event_list %}
+        <ul>
+            {% for event in event_list %}
+                <li>{{ event.name }}（主催者：{{ event.organizer }}／開催日：{{ event.event_date }}）</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>登録されているイベントはありません。</p>
+    {% endif %}
+</body>
+</html>
